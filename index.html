@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bench — Hardware &amp; Firmware Workshop</title>
+<meta name="description" content="Custom embedded hardware and firmware — RF/SDR, embedded systems, and build-to-order boards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="brand"><span class="dot"></span><span id="brand-name">BENCH</span></div>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="store.html">Store</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cart-open-btn">Order (<span id="cart-count">0</span>)</button>
+  </div>
+</div>
+
+<header class="hero container">
+  <div class="hero-grid">
+    <div>
+      <span class="label">Bring your Idea into Existence faster.</span>
+      <h1 id="hero-title">Embedded hardware &amp; firmware, built on the bench</h1>
+      <p class="lede" id="hero-lede">
+      Browse the Store or Add your details to receive a Custom project quotation.
+      </p>
+      <div class="hero-actions">
+        <a href="store.html" class="btn btn-primary">Browse the store</a>
+        <a href="services.html" class="btn btn-ghost">Quote a custom project</a>
+      </div>
+    </div>
+    <div class="scope">
+      <div class="scope-head"><span>CH1 · CH2</span><span>2.4 GHz — WIDE</span></div>
+      <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+        <path class="scope-trace" d="M0,90 Q20,20 40,90 T80,90 Q100,150 120,90 T160,90 Q180,30 200,90 T240,90 Q260,140 280,90 T320,90 Q340,40 360,90 T400,90" />
+        <path class="scope-trace b" d="M0,110 Q40,60 80,110 T160,110 Q200,160 240,110 T320,110 Q360,70 400,110" />
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- <section class="container">
+  <div class="section-head">
+    <span class="label">01 — What this is</span>
+    <h2>Two ways to work together</h2>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Buy a finished build</h3>
+      <p>Ready-made boards and modules from past projects — receivers, radio links,
+      video decoders, sensing kits. Add to your order and pay by QR or bank transfer.</p>
+      <a href="store.html" class="btn btn-ghost">Open the store →</a>
+    </div>
+    <div class="card">
+      <h3>Commission custom work</h3>
+      <p>Hardware bring-up, firmware, RF front-ends, or a one-off board for your project.
+      Tell me what you're building and I'll scope it.</p>
+      <a href="services.html" class="btn btn-ghost">See services →</a>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-head">
+    <span class="label">02 — About the bench</span>
+    <h2>Hands-on with RF, embedded, and firmware</h2>
+  </div>
+  <p style="max-width:64ch">
+    Project-driven work across software-defined radio, embedded systems, and firmware —
+    from decoding radio protocols with SDR front-ends to building sensing systems on
+    low-power microcontrollers. Everything in the store started as a working build on
+    this bench, not a stock template.
+  </p>
+</section> -->
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> <span id="brand-name-2">BENCH</span> · <a href="policies.html">Policies</a></span>
+    <span>Payments verified manually — orders confirmed by email after payment</span>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-head">
+    <strong>Your order</strong>
+    <button class="close-btn" id="cart-close-btn">&times;</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0</span></div>
+    <a href="checkout.html" class="btn btn-primary" style="width:100%; justify-content:center">Go to payment</a>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.getElementById("brand-name").textContent = SITE_CONFIG.businessName;
+  document.getElementById("brand-name-2").textContent = SITE_CONFIG.businessName;
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

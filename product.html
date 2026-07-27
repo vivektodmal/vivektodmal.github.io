@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — BENCH</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="brand"><span class="dot"></span><span id="brand-name">BENCH</span></div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="store.html" class="active">Store</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cart-open-btn">Order (<span id="cart-count">0</span>)</button>
+  </div>
+</div>
+
+<section class="container" style="padding-top:40px">
+  <div class="breadcrumb"><a href="store.html">Store</a> / <span id="breadcrumb-name">Product</span></div>
+
+  <div id="product-not-found" style="display:none">
+    <h1>Product not found</h1>
+    <p>That product may have been removed or the link is out of date.</p>
+    <a href="store.html" class="btn btn-primary">Back to store</a>
+  </div>
+
+  <div class="product-detail-grid" id="product-content">
+    <div>
+      <div class="gallery-main" id="gallery-main"></div>
+      <div class="gallery-thumbs" id="gallery-thumbs"></div>
+    </div>
+    <div class="product-info">
+      <span class="label" id="product-tagline">—</span>
+      <h1 id="product-name">—</h1>
+      <div class="product-info-foot">
+        <span class="price" id="product-price">—</span>
+        <span class="stock-tag" id="product-stock">—</span>
+      </div>
+      <div class="product-fulldesc" id="product-fulldesc"></div>
+      <div id="product-specs" style="margin:20px 0"></div>
+      <button class="btn btn-primary" id="product-add-btn" style="width:100%; justify-content:center">Add to order</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> <span id="brand-name-2">BENCH</span> · <a href="policies.html">Policies</a></span>
+    <span>Payments verified manually — orders confirmed by email after payment</span>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-head">
+    <strong>Your order</strong>
+    <button class="close-btn" id="cart-close-btn">&times;</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0</span></div>
+    <a href="checkout.html" class="btn btn-primary" style="width:100%; justify-content:center">Go to payment</a>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.getElementById("brand-name").textContent = SITE_CONFIG.businessName;
+  document.getElementById("brand-name-2").textContent = SITE_CONFIG.businessName;
+  document.getElementById("year").textContent = new Date().getFullYear();
+  renderProductPage();
+  if (currentProduct) document.getElementById("breadcrumb-name").textContent = currentProduct.name;
+</script>
+</body>
+</html>

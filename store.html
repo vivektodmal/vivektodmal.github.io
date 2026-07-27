@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Store — BENCH</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="brand"><span class="dot"></span><span id="brand-name">BENCH</span></div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="store.html" class="active">Store</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cart-open-btn">Order (<span id="cart-count">0</span>)</button>
+  </div>
+</div>
+
+<header class="container" style="padding:56px 24px 0">
+  <span class="label">Store</span>
+  <h1>Finished builds, ready to ship</h1>
+  <p class="lede" style="color:var(--text-dim); max-width:56ch">
+    Everything here has been built and tested. Add what you need, then pay by QR
+    code or bank transfer — I confirm every order manually before it ships.
+  </p>
+</header>
+
+<section class="container">
+  <div class="grid-3" id="product-grid"></div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> <span id="brand-name-2">BENCH</span> · <a href="policies.html">Policies</a></span>
+    <span>Payments verified manually — orders confirmed by email after payment</span>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-head">
+    <strong>Your order</strong>
+    <button class="close-btn" id="cart-close-btn">&times;</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0</span></div>
+    <a href="checkout.html" class="btn btn-primary" style="width:100%; justify-content:center">Go to payment</a>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.getElementById("brand-name").textContent = SITE_CONFIG.businessName;
+  document.getElementById("brand-name-2").textContent = SITE_CONFIG.businessName;
+  document.getElementById("year").textContent = new Date().getFullYear();
+  renderProductGrid("product-grid");
+</script>
+</body>
+</html>

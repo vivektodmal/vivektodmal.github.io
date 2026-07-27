@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — BENCH</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="brand"><span class="dot"></span><span id="brand-name">BENCH</span></div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="store.html">Store</a>
+      <a href="services.html">Services</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cart-open-btn">Order (<span id="cart-count">0</span>)</button>
+  </div>
+</div>
+
+<header class="container" style="padding:56px 24px 0">
+  <span class="label">About</span>
+  <h1>Vivek Todmal</h1>
+  <p class="lede" style="color:var(--text-dim); max-width:56ch">
+   I thrive on problem solving and any kind of complex problem I get to solve is a boon for me and helps me grow. I have completed loads of previous projects with great success rate.
+Here is a list of services that I provide,
+sensor integration ,
+driver development,
+firmware architecture,
+IOT interface,
+BSP development,
+algorithm deployment,
+high level integration, 
+code review,
+hardware and schematic review and deployment,
+LCD integration and Development,
+datasheet mapping,
+bug hunting and much more.
+  </p>
+</header>
+
+<section class="container">
+  <div class="grid-2">
+    <div class="card">
+      <h3>What I work on</h3>
+      <p>EDIT: your focus areas. Placeholder based on what's already in this
+      site's store/services — replace with your real specialties:</p>
+      <ul style="color:var(--text-dim); padding-left:20px; margin:0">
+ 
+        <li>RF &amp; software-defined radio</li>
+        <li>Embedded systems &amp; firmware</li>
+        <li>Sensor Integration </li>
+        <li>Driver Development</li>
+           <li>BSP development</li>
+              <li>Algorithm Deployment</li>
+                 <li>Code Review</li>
+                    <li>LCD integration and Development</li>
+                       <li>Bug Hunting & Testing</li>
+                          <li>FPV drone hardware</li>
+
+
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Currently</h3>
+      <p>EDIT: current role/focus — e.g. "Working project-to-project on
+      hardware and firmware builds" or your current job title and employer,
+      pulled from your LinkedIn headline.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-head">
+    <span class="label">Background</span>
+    <h2>Experience</h2>
+  </div>
+  <p style="color:var(--text-dim); margin-bottom:24px">
+   Embedded Freelance Design & Consultation.
+  </p>
+  <div class="grid-3" id="experience-grid">
+    <div class="card">
+      <div class="label" style="font-size:0.72rem">LinkedIn</div>
+      <h3>Embedded Systems Engineer</h3>
+      <p style="color:var(--text-dim)"><a href = "https://www.linkedin.com/in/vivek-todmal-491007159/">Visit LinkedIn</a></p>
+    </div>
+ 
+  </div>
+</section>
+
+<!-- <section class="container">
+  <div class="section-head">
+    <span class="label">Skills</span>
+    <h2>Tools &amp; technologies</h2>
+  </div>
+  <p style="color:var(--text-dim)">
+  I thrive on problem solving and any kind of complex problem I get to solve is a boon for me and helps me grow. I have completed loads of previous projects with great success rate.
+Here is a list of services that I provide,
+
+  </p>
+</section> -->
+<br><br>  
+<section class="container">
+  <div class="card" style="text-align:center; padding:40px">
+    <h3>Want to work together?</h3>
+    <p style="color:var(--text-dim)">Browse finished builds in the store, or get in touch about a custom project.</p>
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap">
+      <a href="store.html" class="btn btn-ghost">Browse the store</a>
+      <a href="services.html" class="btn btn-primary">Project Quotation</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> <span id="brand-name-2">BENCH</span> · <a href="policies.html">Policies</a></span>
+    <span>Payments verified manually — orders confirmed by email after payment</span>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-head">
+    <strong>Your order</strong>
+    <button class="close-btn" id="cart-close-btn">&times;</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0</span></div>
+    <a href="checkout.html" class="btn btn-primary" style="width:100%; justify-content:center">Go to payment</a>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.getElementById("brand-name").textContent = SITE_CONFIG.businessName;
+  document.getElementById("brand-name-2").textContent = SITE_CONFIG.businessName;
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — BENCH</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="brand"><span class="dot"></span><span id="brand-name">BENCH</span></div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="store.html">Store</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cart-open-btn">Order (<span id="cart-count">0</span>)</button>
+  </div>
+</div>
+
+<header class="container" style="padding:56px 24px 0">
+  <span class="label">Checkout</span>
+  <h1>Complete payment</h1>
+  <p style="color:var(--text-dim)">
+    This is not an automated checkout — no card processor is involved.
+    Pay by QR or bank transfer below, then send your payment proof so I can
+    confirm and ship your order.
+  </p>
+</header>
+
+<section class="container">
+  <div class="checkout-panel" id="checkout-form-wrap">
+    <h3>Order summary</h3>
+    <div id="checkout-summary"></div>
+
+    <h3 style="margin-top:28px">Order reference</h3>
+    <p style="color:var(--text-dim)">Quote this reference when you send payment proof — it's how I match your payment to your order.</p>
+    <span class="order-ref" id="order-ref">—</span>
+
+    <div class="card" style="margin-top:20px; padding:16px; background:var(--panel-2)">
+      <div class="spec-row" style="border-top:none"><span>Shipping (flat rate)</span><span id="shipping-line">—</span></div>
+      <div class="spec-row" style="font-size:1.05rem; color:var(--amber)"><span>Amount to pay</span><span id="amount-to-pay">—</span></div>
+    </div>
+
+    <h3 style="margin-top:28px">Pay by</h3>
+    <div class="pay-methods">
+      <div class="pay-method selected" id="method-qr" onclick="selectPayMethod('qr')">
+        <strong>QR / UPI</strong>
+        <div style="color:var(--text-dim); font-size:0.85rem">Scan and pay</div>
+      </div>
+      <div class="pay-method" id="method-bank" onclick="selectPayMethod('bank')">
+        <strong>Bank transfer</strong>
+        <div style="color:var(--text-dim); font-size:0.85rem">NEFT / IMPS / RTGS</div>
+      </div>
+    </div>
+
+    <div id="qr-panel">
+      <div class="qr-box">
+        <img id="qr-image" src="" alt="Payment QR code" onerror="this.style.display='none'; this.parentElement.textContent='Add your QR image at assets/img/payment-qr.png';">
+      </div>
+      <p style="text-align:center; color:var(--text-dim); font-size:0.85rem">
+        Scan with any UPI app, enter the total shown above, and add the order
+        reference as a payment note if your app allows it.
+      </p>
+    </div>
+
+    <div id="bank-panel" style="display:none">
+      <div class="bank-details" id="bank-details"></div>
+    </div>
+
+    <h3 style="margin-top:28px">Confirm your order</h3>
+    <p style="color:var(--text-dim)">
+      After paying, fill this in — it opens an email to me with your order
+      details. Attach your payment screenshot before sending.
+    </p>
+    <form onsubmit="submitOrderNotice(event)">
+      <label class="field" for="buyer-name">Name</label>
+      <input type="text" id="buyer-name" required>
+      <label class="field" for="buyer-email">Email</label>
+      <input type="email" id="buyer-email" required>
+      <label class="field" for="buyer-notes">Delivery address / notes</label>
+      <textarea id="buyer-notes" rows="3"></textarea>
+      <button type="submit" class="btn btn-primary" style="margin-top:18px; width:100%; justify-content:center">
+        I've paid — send order details
+      </button>
+    </form>
+  </div>
+
+  <div class="checkout-panel" id="checkout-done" style="display:none">
+    <h3>Order sent</h3>
+    <p id="mailto-note">Your email app should have opened with your order pre-filled — attach your
+    payment screenshot and send it. I confirm orders manually, usually within a day,
+    and will follow up on the email you provided.</p>
+    <p id="screenshot-note" style="display:none">
+      Your order details are on their way to me. Since this form can't attach files,
+      please also send your payment screenshot to
+      <a href="#" id="screenshot-email-link"></a> (or WhatsApp, if listed on the
+      <a href="contact.html">contact page</a>) referencing your order number below.
+      I confirm orders manually, usually within a day.
+    </p>
+    <p>Keep your order reference for your records: <span class="order-ref" id="order-ref-done"></span></p>
+    <a href="store.html" class="btn btn-ghost" onclick="clearCartAfterOrder()">Back to store</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> <span id="brand-name-2">BENCH</span> · <a href="policies.html">Policies</a></span>
+    <span>Payments verified manually — orders confirmed by email after payment</span>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-head">
+    <strong>Your order</strong>
+    <button class="close-btn" id="cart-close-btn">&times;</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0</span></div>
+    <a href="checkout.html" class="btn btn-primary" style="width:100%; justify-content:center">Go to payment</a>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.getElementById("brand-name").textContent = SITE_CONFIG.businessName;
+  document.getElementById("brand-name-2").textContent = SITE_CONFIG.businessName;
+  document.getElementById("year").textContent = new Date().getFullYear();
+  renderCheckout();
+  document.getElementById("order-ref-done").textContent = document.getElementById("order-ref").textContent;
+</script>
+</body>
+</html>
