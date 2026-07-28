@@ -28,7 +28,7 @@ const PRODUCTS = [
     "assets/img/unique-id-2.jpg",
     "assets/img/unique-id-3.jpg",
     "assets/img/unique-id-4.jpg"],
-    desc: "",
+    desc: "The Best All rounder BMS/Boost Solution for Battery Powered Projects with a 4 level Batt Indicator.",
     fullDesc: "The Single Cell BMS Boost Converter Module – 5V / 2A (Up to 2.8A with Cooling) is a compact and efficient power management solution designed for lithium-ion or lithium-polymer battery applications. It integrates both a Battery Management System (BMS) and a DC-DC boost converter, making it ideal for portable electronics, DIY power banks, and embedded systems.<br>This module safely manages a single 3.7V lithium battery by providing essential protection features such as overcharge, over-discharge, overcurrent, and short-circuit protection. At the same time, the onboard boost converter steps up the battery voltage to a stable 5V output, suitable for powering USB devices like smartphones, microcontrollers, and sensors.<br>With a standard output current of 2A and the ability to reach up to 2.8A when proper cooling is applied, it delivers reliable performance even under moderate load conditions. The module is designed for high efficiency, minimizing energy loss and extending battery life.",
     specs: [
       { label: "Output Voltage", value: "5V 2A ( Max 2.8 A)" },

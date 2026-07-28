@@ -94,6 +94,48 @@ function renderProductPage() {
   const p = currentProduct;
   document.title = `${p.name} — BENCH`;
 
+  const pageUrl = `https://www.thortech.in/product.html?id=${p.id}`;
+  const firstImage = (p.images && p.images.length) ? `https://www.thortech.in/${p.images[0]}` : "";
+  const setMeta = (id, attr, value) => { const el = document.getElementById(id); if (el) el.setAttribute(attr, value); };
+  setMeta("meta-description", "content", p.desc || p.name);
+  setMeta("og-title", "content", p.name);
+  setMeta("og-description", "content", p.desc || p.name);
+  setMeta("og-image", "content", firstImage);
+  setMeta("og-url", "content", pageUrl);
+  setMeta("canonical-link", "href", pageUrl);
+
+  // Structured data — tells Google the price, availability, and identity
+  // of this product, separately from (but consistent with) the Merchant
+  // Center feed. Kept in sync automatically since it reads products.js.
+  const availabilityMap = {
+    in: "https://schema.org/InStock",
+    low: "https://schema.org/LimitedAvailability",
+    out: "https://schema.org/OutOfStock"
+  };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": p.name,
+    "description": p.desc || p.name,
+    "image": firstImage ? [firstImage] : undefined,
+    "brand": { "@type": "Brand", "name": SITE_CONFIG.businessName },
+    "offers": {
+      "@type": "Offer",
+      "url": pageUrl,
+      "priceCurrency": "INR",
+      "price": p.price,
+      "availability": availabilityMap[p.stock] || "https://schema.org/InStock"
+    }
+  };
+  let ldScript = document.getElementById("product-jsonld");
+  if (!ldScript) {
+    ldScript = document.createElement("script");
+    ldScript.type = "application/ld+json";
+    ldScript.id = "product-jsonld";
+    document.head.appendChild(ldScript);
+  }
+  ldScript.textContent = JSON.stringify(jsonLd);
+
   // gallery
   const images = (p.images && p.images.length) ? p.images : [];
   const mainImgEl = document.getElementById("gallery-main");
